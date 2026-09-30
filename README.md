@@ -17,6 +17,8 @@ A lightweight browser location utility that gets the user's current position, re
 
 ## 🚀 Demo
 
+* Important: You cannot run direct HTML by clicking. Use it with localhost-like, XAMPP, Ampps, etc.
+
 The script uses the browser's built-in Geolocation API:
 
 ```javascript
