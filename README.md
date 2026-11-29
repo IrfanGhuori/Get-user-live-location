@@ -10,14 +10,32 @@ A lightweight browser location utility that gets the user's current position, re
 * 🌎 Convert coordinates into address fields using Nominatim
 * 🏠 Fill form inputs for country, state, city, area, postcode, and full address
 * 🌐 Store latitude and longitude values alongside the address
+* 🏳️ Match Nominatim's country code with `src/ult.json` to show the flag, timezone, and alternate dial code
 * 🔗 Generate a Google Maps link for the current location
 * 🔑 No API key required for Nominatim reverse geocoding
 * 💻 Pure JavaScript — no framework required
 * 🔗 Includes a button that generates a Google Maps link for the current location
 
-## 🚀 Demo
+## 📦 Install and Run
 
-* Important: You cannot run direct HTML by clicking. Use it with localhost-like, XAMPP, Ampps, etc.
+Install dependencies and start the Vite development server:
+
+```bash
+npm i get-user-live-location
+npm install
+npm run dev
+```
+
+Open the default page for the JavaScript demo, or visit `/react.html` for the React demo. Do not open the HTML files directly; browser geolocation requires a secure context such as `localhost`.
+
+Create and preview a production build with:
+
+```bash
+npm run build
+npm run preview
+```
+
+## 🚀 Demo
 
 The script uses the browser's built-in Geolocation API:
 
@@ -32,6 +50,7 @@ https://nominatim.openstreetmap.org/reverse
 ```
 
 The returned address is automatically inserted into the form.
+The returned `country_code` is also matched with `src/ult.json` to fill the country's alternate dial code and timezone.
 
 The page also includes a Google Maps link that uses the detected latitude and longitude to open the user's current position in Google Maps.
 
@@ -41,8 +60,13 @@ The page also includes a Google Maps link that uses the detected latitude and lo
 location-form/
 │
 ├── index.html
+├── react.html
+├── package.json
+├── vite.config.js
 ├── src/
 │   ├── map.js
+│   ├── main.jsx
+│   ├── ult.json
 │   ├── reactMap.jsx
 │   └── ReactAppExample.jsx
 └── README.md
@@ -69,47 +93,41 @@ JavaScript fills the form inputs
 ## 💻 Example Form
 
 ```html
-<form>
+<form id="locationForm">
 
-    <input type="text" id="country" name="country" placeholder="Country">
+    <div><input type="text" id="country" name="country" placeholder="Country"></div>
 
-    <input type="text" id="state" name="state" placeholder="State">
+    <div><input type="text" id="state" name="state" placeholder="State"></div>
 
-    <input type="text" id="city" name="city" placeholder="City">
+    <div><input type="text" id="city" name="city" placeholder="City"></div>
 
-    <input type="text" id="area" name="area" placeholder="Area">
+    <div><input type="text" id="area" name="area" placeholder="Area"></div>
 
-    <input type="text" id="postcode" name="postcode" placeholder="Postcode">
+    <div><input type="text" id="postcode" name="postcode" placeholder="Postcode"></div>
 
-    <input type="text" id="address" name="address" placeholder="Full Address">
+    <div><input type="text" id="address" name="address" placeholder="Full Address"></div>
 
-    <input type="hidden" id="latitude" name="latitude">
+    <div><input type="text" id="latitude" name="latitude" placeholder="Latitude"></div>
 
-    <input type="hidden" id="longitude" name="longitude">
+    <div><input type="text" id="longitude" name="longitude" placeholder="Longitude"></div>
+
+    <div><input type="text" id="phonecode" name="phonecode" placeholder="Alternate dial code"></div>
+
+    <div><input type="text" id="timezone" name="timezone" placeholder="Timezone"></div>
 
     <button type="submit">Submit</button>
 
 </form>
 ```
 
-## ⚛️ React Version
+## ⚛️ React Tutorial
 
-A React-friendly version is also included in the project:
+The React example uses the same geolocation and reverse-geocoding flow, and imports country metadata directly from `src/ult.json`. The country record is matched by its two-letter `code`; its flag appears in the phone-code input, and its timezone and alternate dial code are shown in their respective fields.
 
 - [src/reactMap.jsx](src/reactMap.jsx) — the React component that requests the user's location and fills the form-like fields
 - [src/ReactAppExample.jsx](src/ReactAppExample.jsx) — a simple example export for rendering the component
 
-Example usage:
-
-```jsx
-import ReactLiveLocation from './reactMap';
-
-function App() {
-  return <ReactLiveLocation />;
-}
-```
-
-This version uses the same geolocation and reverse geocoding flow as the plain JavaScript version, but it runs inside a React component.
+The Vite entry point in `src/main.jsx` renders `src/ReactAppExample.jsx` on `react.html`. Start Vite with `npm run dev`, then open `http://localhost:5173/react.html`.
 
 ## If you want to save the location in Laravel
 Since you're using Laravel, you can send the coordinates/address to your Laravel controller with AJAX:

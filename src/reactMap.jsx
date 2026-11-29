@@ -4,6 +4,7 @@
  * Author: Irfan Ghuori
  */
 import React, { useEffect, useState } from 'react';
+import countryRecords from './ult.json';
 
 const initialLocation = {
   country: '',
@@ -14,6 +15,9 @@ const initialLocation = {
   address: '',
   latitude: '',
   longitude: '',
+  phonecode: '',
+  timezone: '',
+  flagImage: '',
 };
 
 function ReactLiveLocation() {
@@ -53,9 +57,13 @@ function ReactLiveLocation() {
 
           const data = await response.json();
           const address = data.address || {};
+          const countryCode = String(address.country_code || '').toUpperCase();
+          const countryDetails = countryRecords.find(
+            (country) => String(country.code || '').toUpperCase() === countryCode
+          );
 
           setLocation({
-            country: address.country || '',
+            country: address.country || countryDetails?.name || '',
             state: address.state || '',
             city: address.city || address.town || address.village || address.municipality || '',
             area: address.suburb || address.neighbourhood || address.quarter || address.city_district || '',
@@ -63,6 +71,10 @@ function ReactLiveLocation() {
             address: data.display_name || '',
             latitude: lat.toString(),
             longitude: lon.toString(),
+            phonecode: countryDetails?.alternate_dial_code || countryDetails?.dial_code || '',
+            timezone:
+              countryDetails?.timezone || Object.keys(countryDetails?.timezones || {})[0] || '',
+            flagImage: countryDetails?.image || '',
           });
         } catch (error) {
           console.error('Reverse geocoding error:', error);
@@ -139,6 +151,26 @@ function ReactLiveLocation() {
         </div>
         <div style={{ marginBottom: '8px' }}>
           <input type="text" name="longitude" value={location.longitude} onChange={handleChange} placeholder="Longitude" style={{ width: '100%', padding: '8px' }} />
+        </div>
+        <div style={{ marginBottom: '8px' }}>
+          <input
+            type="text"
+            name="phonecode"
+            value={location.phonecode}
+            onChange={handleChange}
+            placeholder="Alternate dial code"
+            style={{
+              width: '100%',
+              padding: '8px 8px 8px 40px',
+              backgroundImage: location.flagImage ? `url("${location.flagImage}")` : 'none',
+              backgroundPosition: '8px center',
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: '24px auto',
+            }}
+          />
+        </div>
+        <div style={{ marginBottom: '8px' }}>
+          <input type="text" name="timezone" value={location.timezone} onChange={handleChange} placeholder="Timezone" style={{ width: '100%', padding: '8px' }} />
         </div>
       </form>
     </div>
